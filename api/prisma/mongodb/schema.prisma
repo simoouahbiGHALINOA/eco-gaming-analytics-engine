@@ -41,3 +41,18 @@ model ProtectedUserSession {
   @@index([expiresAt])
   @@map("protected_user_sessions")
 }
+
+model EcosysGamingAnalyticsEngineMetricRecord {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  ecosystemProjectId String
+  subjectKey          String
+  metricName          String
+  value               Float
+  unit                String?
+  dimensions          Json?
+  observedAt          DateTime
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, metricName, observedAt])
+  @@map("eco_gaming_analytics_engine_metricrecords")
+}
